@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeReal Product Growth Strategy Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f3ff;
+      color: #1f1733;
+      line-height: 1.6;
+    }
+
+    header {
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 35%),
+        linear-gradient(135deg, #2b0a57, #5b21b6, #8b5cf6);
+      color: white;
+      padding: 72px 8%;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 48px;
+      line-height: 1.1;
+      max-width: 1050px;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      max-width: 980px;
+      color: #eee6ff;
+      margin-bottom: 30px;
+    }
+
+    .hero-links a {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #a855f7;
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-links a.secondary {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      padding: 42px 8%;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #2b0a57;
+    }
+
+    .section-subtitle {
+      color: #6b5f80;
+      max-width: 950px;
+      margin-bottom: 24px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .metric-card,
+    .panel,
+    .feature-card,
+    .roadmap-card,
+    .ai-proof-card,
+    .segment-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #e8ddff;
+      box-shadow: 0 12px 30px rgba(76, 29, 149, 0.09);
+    }
+
+    .metric-card {
+      padding: 26px;
+    }
+
+    .metric-number {
+      font-size: 42px;
+      font-weight: 900;
+      color: #6d28d9;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #2b0a57;
+    }
+
+    .metric-desc {
+      color: #6b5f80;
+      font-size: 15px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 28px;
+    }
+
+    .panel h3 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      color: #2b0a57;
+    }
+
+    .purple-card {
+      background: linear-gradient(135deg, #f5edff, #ffffff);
+      border-left: 5px solid #8b5cf6;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .purple-card strong {
+      display: block;
+      color: #6d28d9;
+      margin-bottom: 6px;
+    }
+
+    .purple-card p {
+      color: #625171;
+      font-size: 15px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 24px;
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      color: #2b0a57;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: #6b5f80;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card ul {
+      padding-left: 18px;
+      color: #625171;
+      font-size: 15px;
+    }
+
+    .feature-card li {
+      margin-bottom: 6px;
+    }
+
+    .workflow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .workflow-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      background: #fbf8ff;
+      border: 1px solid #e8ddff;
+      border-radius: 16px;
+    }
+
+    .step-number {
+      min-width: 36px;
+      height: 36px;
+      background: #6d28d9;
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .step-content strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #2b0a57;
+    }
+
+    .step-content span {
+      color: #6b5f80;
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px;
+      border-bottom: 1px solid #eee5ff;
+      vertical-align: top;
+    }
+
+    th {
+      background: #faf5ff;
+      color: #2b0a57;
+    }
+
+    td {
+      color: #625171;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #6d28d9;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .code-window {
+      background: #1f0b3d;
+      color: #f3e8ff;
+      border-radius: 18px;
+      padding: 22px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      border: 1px solid #4c1d95;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .code-label {
+      color: #d8b4fe;
+      font-weight: 800;
+    }
+
+    .ai-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .ai-proof-card {
+      padding: 24px;
+    }
+
+    .ai-proof-card h3 {
+      color: #2b0a57;
+      margin-bottom: 10px;
+    }
+
+    .ai-proof-card p {
+      color: #6b5f80;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .mini-code {
+      background: #2b0a57;
+      color: #f3e8ff;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .roadmap-card {
+      padding: 22px;
+    }
+
+    .roadmap-card strong {
+      display: block;
+      color: #6d28d9;
+      margin-bottom: 8px;
+    }
+
+    .roadmap-card p {
+      color: #6b5f80;
+      font-size: 15px;
+    }
+
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .segment-card {
+      padding: 20px;
+    }
+
+    .segment-card strong {
+      display: block;
+      color: #2b0a57;
+      margin-bottom: 8px;
+    }
+
+    .segment-card p {
+      color: #6b5f80;
+      font-size: 15px;
+    }
+
+    .bars {
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      margin-bottom: 18px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #4b3a63;
+    }
+
+    .bar-bg {
+      background: #eadcff;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6d28d9, #c084fc);
+      border-radius: 999px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tech {
+      background: #ffffff;
+      border: 1px solid #e4d4ff;
+      color: #4c1d95;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 8%;
+      text-align: center;
+      color: #6b5f80;
+      border-top: 1px solid #e4d4ff;
+    }
+
+    @media (max-width: 1000px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .metrics,
+      .dashboard-grid,
+      .two-col,
+      .feature-grid,
+      .ai-proof-grid,
+      .roadmap,
+      .segment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="tag">Product Management Externship • March 2026 to May 2026</div>
+
+    <h1>BeReal Product Growth Strategy Dashboard</h1>
+
+    <p class="subtitle">
+      A product strategy dashboard for the “Daily Duo” feature concept, designed to increase BeReal engagement
+      by helping users directly interact with people on their feed. The project combined user research,
+      competitor benchmarking, AI assisted feature analysis, journey mapping, and industrial engineering style
+      process analysis to identify growth opportunities.
+    </p>
+
+    <div class="hero-links">
+      <a href="#daily-duo">Daily Duo Feature</a>
+      <a href="#ai-proof" class="secondary">AI Usage Proof</a>
+      <a href="#journey-map" class="secondary">Journey Map</a>
+      <a href="#rollout" class="secondary">Rollout Plan</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">Projected Product Impact</h2>
+      <p class="section-subtitle">
+        The strategy focused on improving interaction, retention, and user experience by turning passive feed viewing
+        into a more active social engagement loop.
+      </p>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-number">20%</div>
+          <div class="metric-label">Projected Engagement Increase</div>
+          <p class="metric-desc">
+            Daily Duo was designed to encourage direct interaction with friends on the feed instead of only viewing posts.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-number">32%</div>
+          <div class="metric-label">Projected Platform Growth</div>
+          <p class="metric-desc">
+            AI driven journey mapping and feature prioritization supported a growth focused product roadmap.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-number">6</div>
+          <div class="metric-label">User Segments Analyzed</div>
+          <p class="metric-desc">
+            Research insights were synthesized across six user groups to understand different behavior patterns.
+          </p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-number">5</div>
+          <div class="metric-label">Journey Stages Evaluated</div>
+          <p class="metric-desc">
+            The BeReal experience was mapped from discovery to posting, feed interaction, engagement, and retention.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily-duo">
+      <h2 class="section-title">Daily Duo Feature Concept</h2>
+      <p class="section-subtitle">
+        Daily Duo is a proposed engagement feature that allows users to directly interact with people on their feed.
+        Instead of BeReal being only a posting and viewing experience, Daily Duo creates a lightweight way to respond,
+        connect, and build repeated social interaction.
+      </p>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <h3>How Daily Duo Works</h3>
+
+          <div class="workflow">
+            <div class="workflow-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <strong>User Opens Feed</strong>
+                <span>
+                  The user views their BeReal feed and sees friends who are eligible for a Daily Duo interaction.
+                </span>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <strong>Daily Duo Prompt Appears</strong>
+                <span>
+                  The app suggests a quick interaction, such as reacting, answering a small prompt, or starting a shared response.
+                </span>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <strong>Direct Feed Interaction</strong>
+                <span>
+                  The user interacts directly with someone on their feed, creating a more active social loop than passive scrolling.
+                </span>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <strong>Engagement Loop Builds</strong>
+                <span>
+                  Repeated Daily Duo interactions encourage users to return, respond, and maintain stronger long term retention.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Feature Strategy Summary</h3>
+
+          <div class="purple-card">
+            <strong>Core Problem</strong>
+            <p>
+              BeReal users may post and view content, but the feed can still feel passive if there are limited direct
+              interaction opportunities.
+            </p>
+          </div>
+
+          <div class="purple-card">
+            <strong>Product Opportunity</strong>
+            <p>
+              Add a simple interaction layer that helps users engage with specific people on their feed in a casual,
+              authentic way.
+            </p>
+          </div>
+
+          <div class="purple-card">
+            <strong>Growth Hypothesis</strong>
+            <p>
+              If users have more direct social reasons to return to the feed, engagement and long term retention can increase.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Feature Components</h2>
+      <p class="section-subtitle">
+        These feature components show how Daily Duo could create direct interaction without moving away from BeReal’s
+        authentic, low pressure product identity.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">1</div>
+          <h3>Duo Prompt</h3>
+          <p>
+            A short daily interaction prompt appears on the feed and encourages a user to connect with one friend.
+          </p>
+          <ul>
+            <li>Low effort interaction</li>
+            <li>Personalized to feed activity</li>
+            <li>Designed to increase daily engagement</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">2</div>
+          <h3>Direct Feed Response</h3>
+          <p>
+            Users can respond directly to someone’s post through a simple interaction instead of just viewing it.
+          </p>
+          <ul>
+            <li>Turns viewing into participation</li>
+            <li>Encourages friend to friend activity</li>
+            <li>Supports authentic social interaction</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">3</div>
+          <h3>Retention Loop</h3>
+          <p>
+            The feature gives users a reason to return and check whether someone interacted back with them.
+          </p>
+          <ul>
+            <li>Creates repeat usage</li>
+            <li>Improves emotional connection</li>
+            <li>Strengthens long term retention</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Product Research and Benchmarking</h2>
+      <p class="section-subtitle">
+        The product strategy combined user research, competitor benchmarking, and AI assisted feature analysis to identify
+        where BeReal could improve engagement without copying traditional social media mechanics.
+      </p>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>User Research Findings</h3>
+
+          <table>
+            <tr>
+              <th>Research Area</th>
+              <th>Insight</th>
+              <th>Product Implication</th>
+            </tr>
+
+            <tr>
+              <td>Feed Interaction</td>
+              <td>Users may view friends’ posts without having a clear next action.</td>
+              <td>Add a lightweight interaction path inside the feed.</td>
+            </tr>
+
+            <tr>
+              <td>Retention</td>
+              <td>Users return more when they expect a social response.</td>
+              <td>Create a repeat engagement loop around Daily Duo responses.</td>
+            </tr>
+
+            <tr>
+              <td>Authenticity</td>
+              <td>Users value BeReal because it feels less performative.</td>
+              <td>Keep the feature simple and casual, not overly gamified.</td>
+            </tr>
+
+            <tr>
+              <td>Social Connection</td>
+              <td>Direct interactions can make the platform feel more personal.</td>
+              <td>Prioritize friend to friend engagement over public metrics.</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Competitor Benchmarking</h3>
+
+          <table>
+            <tr>
+              <th>Platform Pattern</th>
+              <th>Observed Strength</th>
+              <th>Daily Duo Adaptation</th>
+            </tr>
+
+            <tr>
+              <td>Quick reactions</td>
+              <td>Fast and low friction engagement</td>
+              <td>Use simple feed based interactions</td>
+            </tr>
+
+            <tr>
+              <td>Daily prompts</td>
+              <td>Creates routine behavior</td>
+              <td>Make interaction feel like a daily habit</td>
+            </tr>
+
+            <tr>
+              <td>Friend based sharing</td>
+              <td>Increases personal connection</td>
+              <td>Focus on direct interaction with people on the feed</td>
+            </tr>
+
+            <tr>
+              <td>Engagement loops</td>
+              <td>Encourages return visits</td>
+              <td>Use responses to bring users back into the app</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">User Segments Analyzed</h2>
+      <p class="section-subtitle">
+        Research insights were synthesized across six user segments to understand how Daily Duo could support different
+        engagement patterns.
+      </p>
+
+      <div class="segment-grid">
+        <div class="segment-card">
+          <strong>Daily Active Users</strong>
+          <p>Already open the app frequently and may respond well to extra social interaction prompts.</p>
+        </div>
+
+        <div class="segment-card">
+          <strong>Passive Feed Viewers</strong>
+          <p>View friends’ posts but need a clearer reason to interact directly.</p>
+        </div>
+
+        <div class="segment-card">
+          <strong>Social Responders</strong>
+          <p>Like reacting and replying, making them strong early adopters for Daily Duo.</p>
+        </div>
+
+        <div class="segment-card">
+          <strong>Occasional Posters</strong>
+          <p>Need stronger motivation to return and participate more consistently.</p>
+        </div>
+
+        <div class="segment-card">
+          <strong>Close Friend Groups</strong>
+          <p>May use Daily Duo to strengthen smaller, more personal interaction loops.</p>
+        </div>
+
+        <div class="segment-card">
+          <strong>At Risk Users</strong>
+          <p>Could be re engaged through simple social prompts that create a reason to return.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey-map">
+      <h2 class="section-title">AI Driven Journey Mapping</h2>
+      <p class="section-subtitle">
+        The BeReal user experience was evaluated across five stages to identify process gaps and prioritize improvements.
+        This section uses an industrial engineering style flow view to show where Daily Duo fits into the product journey.
+      </p>
+
+      <div class="panel">
+        <table>
+          <tr>
+            <th>Journey Stage</th>
+            <th>User Behavior</th>
+            <th>Process Gap</th>
+            <th>Daily Duo Opportunity</th>
+          </tr>
+
+          <tr>
+            <td>1. Notification</td>
+            <td>User receives the daily BeReal alert.</td>
+            <td>Opening the app depends on motivation and timing.</td>
+            <td>Add anticipation around possible friend interactions.</td>
+          </tr>
+
+          <tr>
+            <td>2. Posting</td>
+            <td>User captures and posts their BeReal.</td>
+            <td>The post action may end quickly after upload.</td>
+            <td>Encourage a next step after posting.</td>
+          </tr>
+
+          <tr>
+            <td>3. Feed Viewing</td>
+            <td>User scrolls through friends’ posts.</td>
+            <td>Feed viewing can become passive.</td>
+            <td>Offer a direct Daily Duo interaction.</td>
+          </tr>
+
+          <tr>
+            <td>4. Interaction</td>
+            <td>User reacts, replies, or connects with a friend.</td>
+            <td>Interaction options may feel limited.</td>
+            <td>Create a specific friend to friend engagement moment.</td>
+          </tr>
+
+          <tr>
+            <td>5. Retention</td>
+            <td>User returns later to check updates.</td>
+            <td>Return behavior needs a stronger loop.</td>
+            <td>Use Duo responses to bring users back into the app.</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Priority Areas and Focus Areas</h2>
+      <p class="section-subtitle">
+        The rollout plan was built around four priority areas and three product focus areas to support long term retention
+        and projected platform growth.
+      </p>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <h3>Four Priority Areas</h3>
+
+          <div class="purple-card">
+            <strong>1. Increase Feed Interaction</strong>
+            <p>Make it easier for users to directly interact with people they already see on their feed.</p>
+          </div>
+
+          <div class="purple-card">
+            <strong>2. Strengthen Retention Loops</strong>
+            <p>Create repeated reasons for users to return to the app after posting or viewing.</p>
+          </div>
+
+          <div class="purple-card">
+            <strong>3. Preserve Authenticity</strong>
+            <p>Keep the feature casual and aligned with BeReal’s non performative product identity.</p>
+          </div>
+
+          <div class="purple-card">
+            <strong>4. Improve Feature Adoption</strong>
+            <p>Design Daily Duo to be easy to understand, easy to try, and simple to repeat.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Three Focus Areas</h3>
+
+          <div class="bars">
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Engagement Growth</span>
+                <strong>High</strong>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" style="width: 88%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Retention Support</span>
+                <strong>High</strong>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" style="width: 82%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>User Experience Fit</span>
+                <strong>Strong</strong>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" style="width: 76%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <table>
+            <tr>
+              <th>Focus Area</th>
+              <th>Reason</th>
+            </tr>
+            <tr>
+              <td>Engagement</td>
+              <td>Daily Duo turns passive feed viewing into active interaction.</td>
+            </tr>
+            <tr>
+              <td>Retention</td>
+              <td>Responses and interactions create reasons to return.</td>
+            </tr>
+            <tr>
+              <td>Experience</td>
+              <td>The feature supports BeReal’s simple and authentic product feel.</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-proof">
+      <h2 class="section-title">AI Usage Proof Snippets</h2>
+      <p class="section-subtitle">
+        This section shows representative snippets of how AI was used during the project for feature analysis,
+        journey mapping, segmentation, and prioritization. You can replace these snippets with your exact prompts,
+        screenshots, or AI output logs if you want stronger proof on the final site.
+      </p>
+
+      <div class="ai-proof-grid">
+        <div class="ai-proof-card">
+          <h3>AI Feature Analysis Prompt</h3>
+          <p>
+            Used to compare possible engagement features and identify why Daily Duo best matched the product goal.
+          </p>
+
+          <pre class="mini-code"><code>Prompt:
+Analyze BeReal's feed experience and suggest
+feature ideas that increase authentic engagement
+without making the app feel overly performative.
+
+Compare each feature by:
+- user effort
+- retention impact
+- authenticity fit
+- engagement loop strength
+
+Output:
+Daily Duo ranked highest because it creates
+direct friend-to-friend interaction inside the feed
+while keeping the experience casual.</code></pre>
+        </div>
+
+        <div class="ai-proof-card">
+          <h3>AI Journey Mapping Output</h3>
+          <p>
+            Used to evaluate process gaps across the user experience and identify where interaction dropped off.
+          </p>
+
+          <pre class="mini-code"><code>AI Journey Map:
+1. Notification received
+2. User posts BeReal
+3. User views feed
+4. Passive viewing occurs
+5. User exits app
+
+Identified Gap:
+The feed creates awareness but does not always
+create a clear next interaction.
+
+Recommendation:
+Insert Daily Duo after feed viewing to create
+a direct social action and stronger return loop.</code></pre>
+        </div>
+
+        <div class="ai-proof-card">
+          <h3>AI Segment Synthesis</h3>
+          <p>
+            Used to synthesize insights across six user segments and find which groups would benefit most from Daily Duo.
+          </p>
+
+          <pre class="mini-code"><code>AI Segment Summary:
+- Daily active users: likely early adopters
+- Passive viewers: need interaction prompts
+- Social responders: high response probability
+- Occasional posters: need return triggers
+- Close friend groups: strongest fit
+- At-risk users: reactivation opportunity
+
+Insight:
+Daily Duo should launch first with users who
+already have active friend networks.</code></pre>
+        </div>
+
+        <div class="ai-proof-card">
+          <h3>AI Prioritization Matrix</h3>
+          <p>
+            Used to rank improvements based on implementation effort, product fit, and expected engagement lift.
+          </p>
+
+          <pre class="mini-code"><code>Feature Scoring Model:
+Score = 
+  0.35 * Engagement_Impact +
+  0.25 * Retention_Impact +
+  0.20 * Authenticity_Fit +
+  0.20 * Ease_Of_Adoption
+
+Result:
+Daily Duo scored highest because it had strong
+engagement value, strong retention potential,
+and low friction for users.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">AI Assisted Analysis Logic</h2>
+      <p class="section-subtitle">
+        This snippet shows the type of analysis logic used to connect research insights, product gaps, and feature
+        recommendations.
+      </p>
+
+      <div class="panel">
+        <pre class="code-window"><code><span class="code-label">// Representative Product Growth Analysis Logic</span>
+
+INPUTS:
+  User_Research_Notes
+  Competitor_Benchmarking
+  BeReal_User_Journey
+  Engagement_Gaps
+  Retention_Risk_Factors
+
+AI_PROCESS:
+  Segment users into 6 behavior groups
+  Identify friction across 5 journey stages
+  Compare feature concepts by impact and product fit
+  Score recommendations across 4 priority areas
+
+DAILY_DUO_HYPOTHESIS:
+  If users can directly interact with people on their feed,
+  then passive viewing becomes active engagement,
+  increasing return behavior and long term retention.
+
+FEATURE_SCORE:
+  Daily_Duo =
+    Engagement_Impact: High
+    Retention_Impact: High
+    Authenticity_Fit: Strong
+    User_Effort: Low
+    Rollout_Risk: Medium
+
+OUTPUTS:
+  Projected_Engagement_Increase = 20%
+  Projected_Platform_Growth = 32%
+  Priority_Areas = 4
+  Focus_Areas = 3
+  Recommended_Feature = Daily Duo</code></pre>
+      </div>
+    </section>
+
+    <section id="rollout">
+      <h2 class="section-title">Rollout Plan</h2>
+      <p class="section-subtitle">
+        The rollout plan was designed to test Daily Duo with lower risk, validate engagement lift, and expand based on
+        user response patterns.
+      </p>
+
+      <div class="roadmap">
+        <div class="roadmap-card">
+          <strong>Phase 1: Concept Validation</strong>
+          <p>
+            Test the Daily Duo concept with user segments most likely to respond to direct feed interaction.
+          </p>
+        </div>
+
+        <div class="roadmap-card">
+          <strong>Phase 2: Limited Beta</strong>
+          <p>
+            Launch to a small group of active users and close friend networks to measure interaction rate.
+          </p>
+        </div>
+
+        <div class="roadmap-card">
+          <strong>Phase 3: Engagement Tracking</strong>
+          <p>
+            Monitor daily engagement, response behavior, repeat usage, and retention signals.
+          </p>
+        </div>
+
+        <div class="roadmap-card">
+          <strong>Phase 4: Full Rollout</strong>
+          <p>
+            Expand the feature after validating engagement lift and ensuring it still fits BeReal’s authentic experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Success Metrics</h2>
+      <p class="section-subtitle">
+        These metrics would help evaluate whether Daily Duo successfully improves product engagement and retention.
+      </p>
+
+      <div class="panel">
+        <table>
+          <tr>
+            <th>Metric</th>
+            <th>What It Measures</th>
+            <th>Why It Matters</th>
+          </tr>
+
+          <tr>
+            <td>Daily Duo Interaction Rate</td>
+            <td>Percentage of users who complete a Daily Duo interaction.</td>
+            <td>Shows whether users understand and use the feature.</td>
+          </tr>
+
+          <tr>
+            <td>Feed Engagement Lift</td>
+            <td>Increase in reactions, replies, or direct interactions from the feed.</td>
+            <td>Measures whether passive feed viewing becomes active engagement.</td>
+          </tr>
+
+          <tr>
+            <td>Return Session Rate</td>
+            <td>How often users return after receiving or sending a Daily Duo interaction.</td>
+            <td>Shows whether the feature strengthens retention loops.</td>
+          </tr>
+
+          <tr>
+            <td>Friend Pair Repeat Usage</td>
+            <td>How often the same friend pairs interact again through Daily Duo.</td>
+            <td>Measures whether the feature builds lasting social habits.</td>
+          </tr>
+
+          <tr>
+            <td>Long Term Retention</td>
+            <td>Change in weekly or monthly active user retention.</td>
+            <td>Connects the feature to broader platform growth.</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Tools and Skills Used</h2>
+      <p class="section-subtitle">
+        The project combined product management, user research, AI assisted analysis, competitor benchmarking,
+        and industrial engineering style process improvement.
+      </p>
+
+      <div class="panel">
+        <div class="tech-stack">
+          <span class="tech">Product Management</span>
+          <span class="tech">User Research</span>
+          <span class="tech">Competitor Benchmarking</span>
+          <span class="tech">AI Assisted Feature Analysis</span>
+          <span class="tech">Journey Mapping</span>
+          <span class="tech">Segmentation</span>
+          <span class="tech">Product Strategy</span>
+          <span class="tech">Growth Strategy</span>
+          <span class="tech">Retention Analysis</span>
+          <span class="tech">Feature Prioritization</span>
+          <span class="tech">Rollout Planning</span>
+          <span class="tech">Industrial Engineering Analysis</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    BeReal Product Growth Strategy • Daily Duo Feature Concept • Product Management Externship
+  </footer>
+</body>
+</html>
